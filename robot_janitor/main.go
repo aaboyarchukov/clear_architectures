@@ -1,47 +1,52 @@
 package main
 
-type Mover interface {
-	// commands:
+import (
+	"errors"
+	"strings"
+)
 
-	// preconds:
-	// postconds:
+type Mover interface {
 	Move(value int) error
 
-	// preconds:
-	// postconds:
 	Turn(rotation int) error
 
-	// preconds:
-	// postconds:
 	Set(cleanDevice Cleaner) error
 
-	// preconds:
-	// postconds:
 	Start() error
 
-	// preconds:
-	// postconds:
 	Stop() error
 
-	// preconds:
-	// postconds:
 	GetPosition() Point
 
-	// preconds:
-	// postconds:
 	GetRotation() int
 
-	// preconds:
-	// postconds:
 	GetCleanDeviceState() CleanDeviceState
 
-	// preconds:
-	// postconds:
 	GetCleanDevice() Cleaner
 }
 
-func SerializeToCommands([]string) []Command {
-	return nil
+func SerializeToCommands(cmds []string) ([]Command, error) {
+	cmdsAmount := len(cmds)
+
+	resultCmds := make([]Command, 0, cmdsAmount)
+	for _, cmd := range cmds {
+		values := strings.Fields(cmd)
+
+		amountValues := len(values)
+
+		if amountValues != 2 {
+			return nil, errors.New("invalid sequence of commands")
+		}
+
+		cmd, value := values[0], values[1]
+
+		resultCmds = append(resultCmds, Command{
+			cmd:   cmd,
+			value: value,
+		})
+	}
+
+	return resultCmds, nil
 }
 
 func main() {

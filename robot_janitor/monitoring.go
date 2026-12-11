@@ -10,12 +10,14 @@ func NewManager(m Mover) *Manager {
 	}
 }
 
-func (m *Manager) GetPosition() int {
+func (m *Manager) GetPosition() Point {
 	return m.mover.GetPosition()
 }
+
 func (m *Manager) GetRotation() int {
 	return m.mover.GetRotation()
 }
+
 func (m *Manager) GetCleanDeviceState() CleanDeviceState {
 	return m.mover.GetCleanDeviceState()
 }
