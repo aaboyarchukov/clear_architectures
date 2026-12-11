@@ -13,7 +13,7 @@ type Mover interface {
 
 	// preconds:
 	// postconds:
-	Set(cleanDevice Cleaner)
+	Set(cleanDevice Cleaner) error
 
 	// preconds:
 	// postconds:
@@ -22,6 +22,22 @@ type Mover interface {
 	// preconds:
 	// postconds:
 	Stop() error
+
+	// preconds:
+	// postconds:
+	GetPosition() Point
+
+	// preconds:
+	// postconds:
+	GetRotation() int
+
+	// preconds:
+	// postconds:
+	GetCleanDeviceState() CleanDeviceState
+
+	// preconds:
+	// postconds:
+	GetCleanDevice() Cleaner
 }
 
 func SerializeToCommands([]string) []Command {

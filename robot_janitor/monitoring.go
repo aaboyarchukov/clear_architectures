@@ -1,14 +1,25 @@
 package main
 
 type Manager struct {
-	robot *Robot
+	mover Mover
 }
 
-func NewManager(r *Robot) *Manager {
-	return &Manager{}
+func NewManager(m Mover) *Manager {
+	return &Manager{
+		mover: m,
+	}
 }
 
-func (m *Manager) GetPosition()         {}
-func (m *Manager) GetRotation()         {}
-func (m *Manager) GetCleanDeviceState() {}
-func (m *Manager) GetCleanDevice()      {}
+func (m *Manager) GetPosition() int {
+	return m.mover.GetPosition()
+}
+func (m *Manager) GetRotation() int {
+	return m.mover.GetRotation()
+}
+func (m *Manager) GetCleanDeviceState() CleanDeviceState {
+	return m.mover.GetCleanDeviceState()
+}
+
+func (m *Manager) GetCleanDevice() Cleaner {
+	return m.mover.GetCleanDevice()
+}

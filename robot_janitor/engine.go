@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 type GameEngine struct {
 	manager *Manager
 }
@@ -11,5 +13,9 @@ func (ge *GameEngine) Process(cmd Command) *GameEngine {
 }
 
 func (ge *GameEngine) Monitoring() {
-
+	fmt.Println("POS")
+	fmt.Println("ANGLE")
+	fmt.Println("STATE")
+	fmt.Println("START WITH")
+	fmt.Println("STOP")
 }
