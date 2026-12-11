@@ -54,7 +54,8 @@ func NewRobot() *Robot {
 			x: 0,
 			y: 0,
 		},
-		rotation: 0,
+		rotation:         0,
+		cleanDeviceState: CleanDeviceOFF,
 	}
 
 	// for default

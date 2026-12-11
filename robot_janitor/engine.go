@@ -80,10 +80,10 @@ func (ge *GameEngine) Monitoring() {
 }
 
 func StrToInt(value string) int64 {
-	result, err := strconv.ParseInt(value, 10, 64)
+	result, err := strconv.Atoi(value)
 	if err != nil {
 
 	}
 
-	return result
+	return int64(result)
 }
