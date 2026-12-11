@@ -57,7 +57,11 @@ func main() {
 
 	gameEngine := NewEngine(manager)
 
-	domainCommands := SerializeToCommands(commands)
+	domainCommands, err := SerializeToCommands(commands)
+
+	if err != nil {
+		panic(err.Error())
+	}
 
 	for _, cmd := range domainCommands {
 		gameEngine.Process(cmd).Monitoring()
