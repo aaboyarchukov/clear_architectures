@@ -12,9 +12,29 @@ var (
 	ErrorSetDeviceAfterStartClean ErrorMover = errors.New("set clean device before stop cleaning")
 )
 
-type Handler func(args Command) error
+type Handler func(cmd Command, mv Mover) error
 
-var handlers = map[Command]Handler{}
+var handlers = map[CommandDef]Handler{
+	MOVE_CMD: func(cmd Command, mv Mover) error {
+		targetValue := StrToInt(cmd.value)
+
+		return mv.Move(targetValue)
+	},
+	SET_CMD: func(cmd Command, mv Mover) error {
+		return mv.Set(StrToCleaner[cmd.value])
+	},
+	TURN_CMD: func(cmd Command, mv Mover) error {
+		targetValue := StrToInt(cmd.value)
+
+		return mv.Turn(targetValue)
+	},
+	START_CMD: func(cmd Command, mv Mover) error {
+		return mv.Start()
+	},
+	STOP_CMD: func(cmd Command, mv Mover) error {
+		return mv.Stop()
+	},
+}
 
 type Point struct {
 	x float64
@@ -23,7 +43,7 @@ type Point struct {
 
 type Robot struct {
 	position         Point
-	rotation         int
+	rotation         int64
 	cleanDevice      Cleaner
 	cleanDeviceState CleanDeviceState
 }
@@ -44,10 +64,10 @@ func NewRobot() *Robot {
 }
 
 func (r *Robot) RunCmd(cmd Command) error {
-	return handlers[cmd](cmd)
+	return handlers[StrToCmd[cmd.cmd]](cmd, r)
 }
 
-func (r *Robot) Move(value int) error {
+func (r *Robot) Move(value int64) error {
 	const halfTurnDegrees = 180
 
 	if r.isCleaningStart() {
@@ -64,7 +84,7 @@ func (r *Robot) Move(value int) error {
 	return nil
 }
 
-func (r *Robot) Turn(rotation int) error {
+func (r *Robot) Turn(rotation int64) error {
 	if r.isCleaningStart() {
 		return ErrorMoveAfterStartClean
 	}
@@ -108,7 +128,7 @@ func (r *Robot) GetPosition() Point {
 	return r.position
 }
 
-func (r *Robot) GetRotation() int {
+func (r *Robot) GetRotation() int64 {
 	return r.rotation
 }
 

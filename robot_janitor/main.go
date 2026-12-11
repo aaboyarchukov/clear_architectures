@@ -6,9 +6,9 @@ import (
 )
 
 type Mover interface {
-	Move(value int) error
+	Move(value int64) error
 
-	Turn(rotation int) error
+	Turn(rotation int64) error
 
 	Set(cleanDevice Cleaner) error
 
@@ -18,7 +18,7 @@ type Mover interface {
 
 	GetPosition() Point
 
-	GetRotation() int
+	GetRotation() int64
 
 	GetCleanDeviceState() CleanDeviceState
 

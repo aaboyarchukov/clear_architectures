@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strconv"
+)
 
 type CommandHeader string
 
@@ -14,29 +17,35 @@ const (
 	STATE CommandHeader = "STATE"
 	START CommandHeader = "START WITH"
 	STOP  CommandHeader = "STOP"
+	ERR   CommandHeader = "ERR"
 )
 
 var functionalMap = map[CommandHeader]func(ge *GameEngine){
 	POS: func(ge *GameEngine) {
-		fmt.Println(ge.manager.GetPosition())
+		fmt.Println(POS.toString(), "x:", ge.manager.GetPosition().x, "y:", ge.manager.GetPosition().y)
 	},
 	ANGLE: func(ge *GameEngine) {
-		fmt.Println(ge.manager.GetRotation())
+		fmt.Println(ANGLE.toString(), ge.manager.GetRotation())
 	},
 	STATE: func(ge *GameEngine) {
-		fmt.Println(ge.manager.GetCleanDevice())
+		fmt.Println(STATE.toString(), ge.manager.GetCleanDevice())
 	},
 	START: func(ge *GameEngine) {
-		fmt.Println(ge.manager.GetCleanDevice())
+		fmt.Println(START.toString(), ge.manager.GetCleanDevice())
 	},
-	STOP: func(ge *GameEngine) {},
+	STOP: func(ge *GameEngine) {
+		fmt.Println(STOP.toString())
+	},
+	ERR: func(ge *GameEngine) {
+		fmt.Println(ERR.toString(), ge.currentErr.Error())
+	},
 }
 
 type GameEngine struct {
 	manager *Manager
 
 	currentCommand CommandHeader
-	targetFunc     func()
+	currentErr     error
 }
 
 func NewEngine(m *Manager) *GameEngine {
@@ -53,13 +62,28 @@ func (ge *GameEngine) Process(cmd Command) *GameEngine {
 		"start": START,
 		"stop":  STOP,
 	}
+
+	err := handlers[StrToCmd[cmd.cmd]](cmd, ge.manager.mover)
+	if err != nil {
+		ge.currentErr = err
+
+		return ge
+	}
+
 	ge.currentCommand = cmdToHeader[cmd.cmd]
 
 	return ge
 }
 
 func (ge *GameEngine) Monitoring() {
-	fmt.Print(ge.currentCommand, " ")
-
 	functionalMap[ge.currentCommand](ge)
+}
+
+func StrToInt(value string) int64 {
+	result, err := strconv.ParseInt(value, 10, 64)
+	if err != nil {
+
+	}
+
+	return result
 }

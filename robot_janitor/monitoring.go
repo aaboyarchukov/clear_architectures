@@ -14,7 +14,7 @@ func (m *Manager) GetPosition() Point {
 	return m.mover.GetPosition()
 }
 
-func (m *Manager) GetRotation() int {
+func (m *Manager) GetRotation() int64 {
 	return m.mover.GetRotation()
 }
 

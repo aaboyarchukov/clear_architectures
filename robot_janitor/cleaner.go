@@ -27,3 +27,9 @@ const (
 	SOAP  Cleaner = "soap"
 	BRUSH Cleaner = "brush"
 )
+
+var StrToCleaner = map[string]Cleaner{
+	"water": WATER,
+	"soap":  SOAP,
+	"brush": BRUSH,
+}
