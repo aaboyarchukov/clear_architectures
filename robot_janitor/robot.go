@@ -71,10 +71,6 @@ func (r *Robot) RunCmd(cmd Command) error {
 func (r *Robot) Move(value int64) error {
 	const halfTurnDegrees = 180
 
-	if r.isCleaningStart() {
-		return ErrorMoveAfterStartClean
-	}
-
 	angleRad := float64(r.rotation) * math.Pi / halfTurnDegrees
 
 	r.position = Point{
@@ -86,10 +82,6 @@ func (r *Robot) Move(value int64) error {
 }
 
 func (r *Robot) Turn(rotation int64) error {
-	if r.isCleaningStart() {
-		return ErrorMoveAfterStartClean
-	}
-
 	r.rotation += rotation
 
 	return nil
