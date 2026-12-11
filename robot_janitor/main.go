@@ -34,11 +34,20 @@ func SerializeToCommands(cmds []string) ([]Command, error) {
 
 		amountValues := len(values)
 
-		if amountValues != 2 {
-			return nil, errors.New("invalid sequence of commands")
+		var (
+			cmd, value string
+		)
+
+		switch amountValues {
+		case 1:
+			cmd = values[0]
+		case 2:
+			cmd, value = values[0], values[1]
 		}
 
-		cmd, value := values[0], values[1]
+		if amountValues > 2 {
+			return nil, errors.New("invalid sequence of commands")
+		}
 
 		resultCmds = append(resultCmds, Command{
 			cmd:   cmd,
@@ -50,7 +59,14 @@ func SerializeToCommands(cmds []string) ([]Command, error) {
 }
 
 func main() {
-	commands := make([]string, 0)
+	commands := []string{
+		"move 100",
+		"turn -90",
+		"set soap",
+		"start",
+		"move 50",
+		"stop",
+	}
 
 	robot := NewRobot()
 	manager := NewManager(robot)

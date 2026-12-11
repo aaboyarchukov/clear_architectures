@@ -30,15 +30,12 @@ func TestMappedCleanerDevice(t *testing.T) {
 		},
 	}
 
-	t.Run("should be able", func(t *testing.T) {
-		t.Run("to be mapped", func(t *testing.T) {
-			for _, fixture := range fixtures {
-				_, exist := StrToCleaner[fixture.cleanerDevice]
+	for _, fixture := range fixtures {
+		_, exist := StrToCleaner[fixture.cleanerDevice]
 
-				if fixture.isCorrect != exist {
-					t.Error("mapped with error, invalid values are processing")
-				}
-			}
-		})
-	})
+		if fixture.isCorrect != exist {
+			t.Error("mapped with error, invalid values are processing")
+		}
+	}
+
 }

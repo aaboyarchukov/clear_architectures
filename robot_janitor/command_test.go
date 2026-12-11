@@ -39,15 +39,11 @@ func TestMappedCmd(t *testing.T) {
 		},
 	}
 
-	t.Run("should be able", func(t *testing.T) {
-		t.Run("to be mapped", func(t *testing.T) {
-			for _, fixture := range fixtures {
-				_, exist := StrToCmd[fixture.cmd]
+	for _, fixture := range fixtures {
+		_, exist := StrToCmd[fixture.cmd]
 
-				if fixture.isCorrect != exist {
-					t.Error("mapped with error, invalid values are processing")
-				}
-			}
-		})
-	})
+		if fixture.isCorrect != exist {
+			t.Error("mapped with error, invalid values are processing")
+		}
+	}
 }
