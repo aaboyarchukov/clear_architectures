@@ -57,10 +57,46 @@ func TestTurn(t *testing.T) {
 
 }
 
-func TestStart(t *testing.T) {
+func TestStartAndStop(t *testing.T) {
+	type fixtureStructure struct {
+		action bool
+		result CleanDeviceState
+	}
 
-}
+	fixtures := []fixtureStructure{
+		fixtureStructure{
+			action: true,
+			result: CleanDeviceON,
+		},
 
-func TestStop(t *testing.T) {
+		fixtureStructure{
+			action: false,
+			result: CleanDeviceOFF,
+		},
+		fixtureStructure{
+			action: true,
+			result: CleanDeviceON,
+		},
 
+		fixtureStructure{
+			action: false,
+			result: CleanDeviceOFF,
+		},
+	}
+
+	robot := NewRobot()
+
+	for _, fixture := range fixtures {
+		if fixture.action {
+			robot.Start()
+		}
+
+		if !fixture.action {
+			robot.Stop()
+		}
+
+		if robot.GetCleanDeviceState() != fixture.result {
+			t.Error("start or stop work incorrect")
+		}
+	}
 }
