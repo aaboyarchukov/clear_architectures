@@ -4,7 +4,7 @@ import (
 	"testing"
 )
 
-func TestToString(t *testing.T) {
+func TestMappedCleanerDevice(t *testing.T) {
 	type fixtureStructure struct {
 		cleanerDevice string
 		isCorrect     bool
