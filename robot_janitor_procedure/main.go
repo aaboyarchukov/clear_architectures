@@ -1,34 +1,69 @@
 package main
 
 import (
-	"errors"
+	"fmt"
+	"math"
+	"strconv"
 	"strings"
 )
 
-type Mover interface {
-	Move(value int64) error
+func Move(value int64) {
+	const halfTurnDegrees = 180
 
-	Turn(rotation int64) error
+	angleRad := float64(Rotation) * math.Pi / halfTurnDegrees
 
-	Set(cleanDevice Cleaner) error
+	PositionX = PositionX + float64(value)*math.Cos(angleRad)
+	PositionY = PositionY + float64(value)*math.Sin(angleRad)
 
-	Start() error
-
-	Stop() error
-
-	GetPosition() Point
-
-	GetRotation() int64
-
-	GetCleanDeviceState() CleanDeviceState
-
-	GetCleanDevice() Cleaner
 }
 
-func SerializeToCommands(cmds []string) ([]Command, error) {
-	cmdsAmount := len(cmds)
+func Turn(value int64) {
+	Rotation = value
+}
 
-	resultCmds := make([]Command, 0, cmdsAmount)
+func Start() {
+	CleanDeviceState = START
+}
+
+func Stop() {
+	CleanDeviceState = STOP
+}
+
+func Set(cleaner string) {
+	switch cleaner {
+	case "water":
+		CleanDevice = WATER
+	case "soap":
+		CleanDevice = SOAP
+	case "brush":
+		CleanDevice = BRUSH
+	}
+}
+
+func StrToInt(value string) int64 {
+	result, _ := strconv.Atoi(value)
+
+	return int64(result)
+}
+
+const (
+	WATER = iota
+	SOAP
+	BRUSH
+)
+
+const (
+	START = iota
+	STOP
+)
+
+var CleanDevice = WATER
+var CleanDeviceState = STOP
+
+var PositionX, PositionY float64 = 0, 0
+var Rotation int64 = 0
+
+func ProcessCommands(cmds []string) {
 	for _, cmd := range cmds {
 		values := strings.Fields(cmd)
 
@@ -46,16 +81,42 @@ func SerializeToCommands(cmds []string) ([]Command, error) {
 		}
 
 		if amountValues > 2 {
-			return nil, errors.New("invalid sequence of commands")
+			fmt.Println("invalid values in command")
+			continue
 		}
 
-		resultCmds = append(resultCmds, Command{
-			cmd:   cmd,
-			value: value,
-		})
+		switch cmd {
+		case "move":
+			Move(StrToInt(value))
+			fmt.Println("POS", "x:", PositionX, "y:", PositionY)
+		case "turn":
+			Turn(StrToInt(value))
+			fmt.Println("ANGEL", Rotation)
+		case "set":
+			Set(value)
+			fmt.Println("STATE", CleanDeviceToString(CleanDevice))
+		case "start":
+			Start()
+			fmt.Println("START WITH", CleanDeviceToString(CleanDevice))
+		case "stop":
+			Stop()
+			fmt.Println("STOP")
+		}
+
+	}
+}
+
+func CleanDeviceToString(cleanDevice int) string {
+	switch cleanDevice {
+	case 0:
+		return "water"
+	case 1:
+		return "soap"
+	case 2:
+		return "brush"
 	}
 
-	return resultCmds, nil
+	return ""
 }
 
 func main() {
@@ -68,19 +129,5 @@ func main() {
 		"stop",
 	}
 
-	robot := NewRobot()
-	manager := NewManager(robot)
-
-	gameEngine := NewEngine(manager)
-
-	domainCommands, err := SerializeToCommands(commands)
-
-	if err != nil {
-		panic(err.Error())
-	}
-
-	for _, cmd := range domainCommands {
-		gameEngine.Process(cmd).Monitoring()
-	}
-
+	ProcessCommands(commands)
 }
