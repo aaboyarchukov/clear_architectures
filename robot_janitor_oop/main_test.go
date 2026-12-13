@@ -32,9 +32,10 @@ func TestSerializeToCommands(t *testing.T) {
 			isCorrect: false,
 		},
 	}
+	serializator := NewSerializer()
 
 	for _, fixture := range fixtures {
-		_, err := SerializeToCommands(fixture.commands)
+		_, err := serializator.SerializeToCommands(fixture.commands)
 
 		if err != nil && fixture.isCorrect || err == nil && !fixture.isCorrect {
 			t.Error(err)
