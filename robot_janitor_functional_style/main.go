@@ -83,20 +83,22 @@ func main() {
 		STOP,
 	)
 
+	client := NewClient(robot)
+
 	var cmdError error
 
 	for _, cmd := range cmds {
 		switch cmd.cmd {
 		case "move":
-			robot = Move(printMessage, robot, StrToInt(cmd.value))
+			robot = client.Move(printMessage, StrToInt(cmd.value))
 		case "turn":
-			robot = Turn(printMessage, robot, StrToInt(cmd.value))
+			robot = client.Turn(printMessage, StrToInt(cmd.value))
 		case "set":
-			robot, cmdError = Set(printMessage, robot, cmd.value)
+			robot, cmdError = client.Set(printMessage, cmd.value)
 		case "start":
-			robot, cmdError = Start(printMessage, robot)
+			robot, cmdError = client.Start(printMessage)
 		case "stop":
-			robot, cmdError = Stop(printMessage, robot)
+			robot, cmdError = client.Stop(printMessage)
 		}
 
 		if cmdError != nil {

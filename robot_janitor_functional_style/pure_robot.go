@@ -56,7 +56,7 @@ func NewRobot(
 	return robot
 }
 
-func Move(viewer func(string), r Robot, value int64) Robot {
+func (r Robot) Move(viewer func(string), value int64) Robot {
 	const halfTurnDegrees = 180
 
 	angleRad := float64(r.rotation) * math.Pi / halfTurnDegrees
@@ -76,7 +76,7 @@ func Move(viewer func(string), r Robot, value int64) Robot {
 	return robot
 }
 
-func Turn(viewer func(string), r Robot, rotation int64) Robot {
+func (r Robot) Turn(viewer func(string), rotation int64) Robot {
 	new_rotation := r.rotation + rotation
 	robot := NewRobot(
 		r.position,
@@ -90,7 +90,7 @@ func Turn(viewer func(string), r Robot, rotation int64) Robot {
 	return robot
 }
 
-func Set(viewer func(string), r Robot, cleanDevice string) (Robot, error) {
+func (r Robot) Set(viewer func(string), cleanDevice string) (Robot, error) {
 	if r.cleanDeviceState == STOP {
 		return Robot{}, ErrorMoveAfterStartClean
 	}
@@ -118,7 +118,7 @@ func Set(viewer func(string), r Robot, cleanDevice string) (Robot, error) {
 	return robot, nil
 }
 
-func Start(viewer func(string), r Robot) (Robot, error) {
+func (r Robot) Start(viewer func(string)) (Robot, error) {
 	if r.cleanDeviceState == START {
 		return Robot{}, ErrorAnotherStart
 	}
@@ -146,7 +146,7 @@ func Start(viewer func(string), r Robot) (Robot, error) {
 	return robot, nil
 }
 
-func Stop(viewer func(string), r Robot) (Robot, error) {
+func (r Robot) Stop(viewer func(string)) (Robot, error) {
 	if r.cleanDeviceState == STOP {
 		return Robot{}, ErrorAnotherStop
 	}
